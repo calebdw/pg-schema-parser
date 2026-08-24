@@ -27,8 +27,7 @@ use function trim;
  *
  * The grammar accepted here is deliberately the subset pg_dump emits, not all of
  * PostgreSQL DDL. pg_dump is a code generator, so that subset is small, regular
- * and stable across versions - and it is the only thing `php artisan
- * schema:dump` produces for a PostgreSQL connection.
+ * and stable across versions.
  *
  * Unrecognised statements are skipped rather than rejected: a dump also carries
  * functions, triggers, extensions, grants and comments, none of which describe
