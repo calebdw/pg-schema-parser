@@ -1,0 +1,59 @@
+{
+  "name": "calebdw/pg-schema-parser",
+  "type": "library",
+  "description": "Parses the schema of a PostgreSQL database out of plain-text pg_dump output.",
+  "keywords": [
+    "postgres",
+    "postgresql",
+    "pg_dump",
+    "schema",
+    "sql",
+    "parser",
+    "static analysis"
+  ],
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Caleb White",
+      "email": "cdwhite3@pm.me"
+    }
+  ],
+  "require": {
+    "php": "^8.3",
+    "sad_spirit/pg_builder": "^3.3"
+  },
+  "require-dev": {
+    "doctrine/coding-standard": "^14.0",
+    "phpstan/phpstan": "^2.2.9",
+    "phpunit/phpunit": "^12.5.8 || ^13.1.8"
+  },
+  "autoload": {
+    "psr-4": {
+      "CalebDW\\PgSchemaParser\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "CalebDW\\PgSchemaParser\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "sort-packages": true,
+    "preferred-install": "dist",
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "scripts": {
+    "test:cs": "phpcs",
+    "test:types": "phpstan analyse --ansi",
+    "test:unit": "phpunit --colors=always",
+    "test": [
+      "@test:cs",
+      "@test:types",
+      "@test:unit"
+    ]
+  }
+}
