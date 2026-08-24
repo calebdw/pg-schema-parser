@@ -24,7 +24,7 @@ PostgreSQL-native types, and array columns. This reads them properly.
 composer require calebdw/pg-schema-parser
 ```
 
-Requires PHP 8.3+. The only runtime dependency is
+The only runtime dependency is
 [`sad_spirit/pg_builder`](https://github.com/sad-spirit/pg-builder), whose
 reimplementation of PostgreSQL's own type grammar does the hard part.
 
