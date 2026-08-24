@@ -1,4 +1,16 @@
-# pg-schema-parser
+<p align="center">
+  <strong>Reads a PostgreSQL schema out of pg_dump output</strong>
+</p>
+
+<p align="center">
+  <a href="https://packagist.org/packages/calebdw/pg-schema-parser"><img src="https://img.shields.io/packagist/v/calebdw/pg-schema-parser.svg" alt="Latest Version"></a>
+  <a href="https://packagist.org/packages/calebdw/pg-schema-parser"><img src="https://badge.laravel.cloud/php-badge/calebdw/pg-schema-parser" alt="PHP Compatibility"></a>
+  <a href="https://packagist.org/packages/calebdw/pg-schema-parser"><img src="https://img.shields.io/packagist/dt/calebdw/pg-schema-parser.svg" alt="Total Downloads"></a>
+  <a href="https://github.com/calebdw/pg-schema-parser/actions/workflows/tests.yml"><img src="https://github.com/calebdw/pg-schema-parser/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/calebdw/pg-schema-parser/actions/workflows/static-analysis.yml"><img src="https://github.com/calebdw/pg-schema-parser/actions/workflows/static-analysis.yml/badge.svg" alt="Static Analysis"></a>
+  <a href="https://github.com/calebdw/pg-schema-parser/actions/workflows/coding-standard.yml"><img src="https://github.com/calebdw/pg-schema-parser/actions/workflows/coding-standard.yml/badge.svg" alt="Coding Standards"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/calebdw/pg-schema-parser" alt="License"></a>
+</p>
 
 Reads the schema of a PostgreSQL database out of plain-text `pg_dump` output, in
 pure PHP.

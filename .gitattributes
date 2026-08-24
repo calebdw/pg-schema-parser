@@ -1,3 +1,4 @@
+/.github            export-ignore
 /vendor/            export-ignore
 /tests              export-ignore
 CONTRIBUTING.md     export-ignore

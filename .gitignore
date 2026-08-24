@@ -4,3 +4,4 @@ composer.lock
 .phpcs-cache
 .phpunit.cache
 coverage.xml
+/build/
