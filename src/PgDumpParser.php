@@ -7,6 +7,8 @@ namespace CalebDW\PgSchemaParser;
 use CalebDW\PgSchemaParser\Internal\SqlScanner;
 use CalebDW\PgSchemaParser\Internal\StatementSplitter;
 use CalebDW\PgSchemaParser\Internal\TypeNameResolver;
+use sad_spirit\pg_builder\Lexer;
+use sad_spirit\pg_builder\TokenType;
 
 use function array_map;
 use function array_slice;
@@ -16,7 +18,6 @@ use function in_array;
 use function preg_match;
 use function preg_split;
 use function rtrim;
-use function str_replace;
 use function strlen;
 use function strtoupper;
 use function substr;
@@ -69,6 +70,7 @@ final readonly class PgDumpParser
     public function __construct(
         private StatementSplitter $splitter = new StatementSplitter(),
         private TypeNameResolver $types = new TypeNameResolver(),
+        private Lexer $lexer = new Lexer(),
     ) {
     }
 
@@ -377,8 +379,7 @@ final readonly class PgDumpParser
                 continue;
             }
 
-            // Enum labels are string literals, which escape a quote by doubling.
-            $values[] = str_replace("''", "'", trim($value, "'"));
+            $values[] = $this->lexer->tokenize($value)->expect(TokenType::STRING)->getValue();
         }
 
         return new EnumType(
