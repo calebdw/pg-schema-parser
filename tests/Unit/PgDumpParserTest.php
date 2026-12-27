@@ -131,6 +131,56 @@ class PgDumpParserTest extends TestCase
         $this->assertSame(['sad', 'ok', 'happy'], $enum->values);
     }
 
+    /** @return iterable<string, array{string, list<string>}> */
+    public static function enumLabelProvider(): iterable
+    {
+        yield 'empty enum' => ['', []];
+
+        yield 'quotes at label boundaries' => [
+            <<<'SQL'
+                '''quoted''', '''leading', 'trailing''', '''', ''''''
+                SQL,
+            ["'quoted'", "'leading", "trailing'", "'", "''"],
+        ];
+
+        yield 'ordinary literals preserve backslashes' => [
+            <<<'SQL'
+                'don''t know', 'a,b', '', '"quoted"', 'line\nbreak', 'trailing\', 'café'
+                SQL,
+            ["don't know", 'a,b', '', '"quoted"', 'line\nbreak', 'trailing\\', 'café'],
+        ];
+
+        yield 'escape literals decode backslashes and quotes' => [
+            <<<'SQL'
+                E'it\'s', e'line\nbreak', E'tab\tvalue', E'back\\slash', E'\141\x62', E'\u00e9\U0001F600'
+                SQL,
+            ["it's", "line\nbreak", "tab\tvalue", 'back\\slash', 'ab', 'é😀'],
+        ];
+
+        yield 'quoted delimiters do not split labels or statements' => [
+            <<<'SQL'
+                'a); CREATE TABLE fake (id integer); --', E'it\'s, (quoted); --', '/* not a comment */'
+                SQL,
+            ['a); CREATE TABLE fake (id integer); --', "it's, (quoted); --", '/* not a comment */'],
+        ];
+    }
+
+    /** @param list<string> $expected */
+    #[Test]
+    #[DataProvider('enumLabelProvider')]
+    public function it_decodes_enum_labels(string $labels, array $expected): void
+    {
+        $database = $this->parser->parse(
+            sprintf('CREATE TYPE public.status AS ENUM (%s); CREATE TABLE public.choices (status public.status);', $labels),
+        );
+        $type     = self::assertColumn($database, 'choices', 'status')->type;
+        $enum     = $database->enumFor($type);
+
+        self::assertNotNull($enum);
+        self::assertSame($expected, $enum->values);
+        self::assertCount(1, $database->tables);
+    }
+
     #[Test]
     public function it_resolves_a_domain_to_the_type_it_wraps(): void
     {
